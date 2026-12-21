@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dolce & Bloom — Tiệm Bánh Kem Thủ Công</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            blush: '#E8B4BC',
+            'blush-light': '#F7E7EA',
+            butter: '#EED9B7',
+            espresso: '#3D2B1F',
+            'espresso-light': '#5C4332',
+            mocha: '#7A6150',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #3D2B1F;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D9C5B8;
+      border-radius: 9999px;
+    }
+    .cake-preview-text {
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush selection:text-espresso">
+
+  <!-- Announcement Bar -->
+  <div class="bg-espresso text-cream text-xs text-center py-2 px-4 tracking-wide">
+    🎁 Nhập mã <span class="font-semibold text-butter">DOLCE10</span> để giảm ngay 10% cho đơn đầu tiên • Giao lạnh tận nơi trong 2 giờ nội thành TP.HCM
+  </div>
+
+  <!-- Header (Sticky) -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-full hover:bg-espresso/5" aria-label="Mở menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Logo -->
+        <a href="#home" class="flex flex-col items-center lg:items-start">
+          <span class="font-serif text-3xl font-bold tracking-tight text-espresso leading-none">Dolce &amp; Bloom</span>
+          <span class="text-[10px] uppercase tracking-[0.25em] text-mocha mt-0.5">Artisan Patisserie</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+          <a href="#home" class="hover:text-mocha transition">Trang chủ</a>
+          <a href="#menu" class="hover:text-mocha transition">Bánh sinh nhật</a>
+          <a href="#categories" class="hover:text-mocha transition">Bento &amp; Mini</a>
+          <a href="#custom-cake" class="hover:text-mocha transition">Đặt bánh theo yêu cầu</a>
+          <a href="#process" class="hover:text-mocha transition">Về chúng tôi</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center space-x-3">
+          <button id="searchToggleBtn" class="p-2 rounded-full hover:bg-espresso/5 transition" aria-label="Tìm kiếm">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+          <button id="cartOpenBtn" class="relative flex items-center gap-2 bg-espresso text-cream px-4 py-2.5 rounded-full text-sm font-medium hover:bg-espresso-light transition shadow-sm">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Giỏ hàng</span>
+            <span id="cartCount" class="bg-blush text-espresso text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Search Bar -->
+      <div id="searchBar" class="hidden pb-4">
+        <div class="relative max-w-md ml-auto">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-mocha"></i>
+          <input id="searchInput" type="text" placeholder="Tìm bánh dâu, tiramisu, matcha..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-espresso/15 text-sm focus:outline-none focus:border-espresso">
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-cream border-t border-espresso/10 px-4 py-4 space-y-3 text-sm font-medium">
+      <a href="#home" class="block py-1.5" onclick="closeMobileMenu()">Trang chủ</a>
+      <a href="#menu" class="block py-1.5" onclick="closeMobileMenu()">Bánh sinh nhật</a>
+      <a href="#categories" class="block py-1.5" onclick="closeMobileMenu()">Bento &amp; Mini</a>
+      <a href="#custom-cake" class="block py-1.5" onclick="closeMobileMenu()">Đặt bánh theo yêu cầu</a>
+      <a href="#process" class="block py-1.5" onclick="closeMobileMenu()">Về chúng tôi</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="relative h-[560px] md:h-[640px] w-full">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1800&q=85" alt="Bánh kem thủ công Dolce & Bloom" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-r from-espresso/80 via-espresso/50 to-transparent"></div>
+      <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
+        <div class="max-w-xl text-cream">
+          <span class="inline-block bg-cream/15 backdrop-blur-sm border border-cream/25 text-butter text-xs uppercase tracking-[0.2em] px-4 py-1.5 rounded-full mb-5">
+            Tươi mới mỗi ngày • Ít ngọt chuẩn Pháp - Hàn
+          </span>
+          <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-semibold leading-[1.08] mb-5">
+            Ngọt thanh tinh tế, <br><span class="italic text-blush">trọn vẹn</span> từng khoảnh khắc.
+          </h1>
+          <p class="text-cream/90 text-base sm:text-lg leading-relaxed mb-8 max-w-md">
+            Mỗi chiếc bánh kem tại Dolce &amp; Bloom đều được nướng thủ công trong ngày với kem tươi động vật 100% và trái cây tuyển chọn.
+          </p>
+          <div class="flex flex-wrap gap-3.5">
+            <a href="#menu" class="bg-cream text-espresso px-7 py-3.5 rounded-full font-semibold text-sm hover:bg-butter transition shadow-lg">
+              Xem thực đơn
+            </a>
+            <a href="#custom-cake" class="border border-cream/60 text-cream px-7 py-3.5 rounded-full font-semibold text-sm hover:bg-cream/15 backdrop-blur-sm transition">
+              Đặt bánh theo yêu cầu
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+    <div class="text-center mb-12">
+      <p class="text-xs uppercase tracking-[0.25em] text-mocha font-semibold mb-2">Bộ sưu tập</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-semibold text-espresso">Danh mục nổi bật</h2>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 md:gap-7">
+      <button onclick="filterByCategory('all')" class="group text-center focus:outline-none">
+        <div class="aspect-[4/5] rounded-t-full rounded-b-2xl overflow-hidden bg-white shadow-sm mb-3 border border-espresso/5">
+          <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=600&q=80" alt="Bánh Sinh Nhật" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        </div>
+        <h3 class="font-serif text-xl font-semibold group-hover:text-mocha transition">Bánh Sinh Nhật</h3>
+      </button>
+      <button onclick="filterByCategory('Bento')" class="group text-center focus:outline-none">
+        <div class="aspect-[4/5] rounded-t-full rounded-b-2xl overflow-hidden bg-white shadow-sm mb-3 border border-espresso/5">
+          <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=600&q=80" alt="Bento Cake" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        </div>
+        <h3 class="font-serif text-xl font-semibold group-hover:text-mocha transition">Bento Cake</h3>
+      </button>
+      <button onclick="filterByCategory('Mousse')" class="group text-center focus:outline-none">
+        <div class="aspect-[4/5] rounded-t-full rounded-b-2xl overflow-hidden bg-white shadow-sm mb-3 border border-espresso/5">
+          <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" alt="Tiramisu & Mousse" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        </div>
+        <h3 class="font-serif text-xl font-semibold group-hover:text-mocha transition">Tiramisu &amp; Mousse</h3>
+      </button>
+      <button onclick="filterByCategory('Set')" class="group text-center focus:outline-none">
+        <div class="aspect-[4/5] rounded-t-full rounded-b-2xl overflow-hidden bg-white shadow-sm mb-3 border border-espresso/5">
+          <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=600&q=80" alt="Set Bánh Tiệc" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        </div>
+        <h3 class="font-serif text-xl font-semibold group-hover:text-mocha transition">Set Bánh Tiệc</h3>
+      </button>
+      <button onclick="openCartAndScrollExtras()" class="group text-center focus:outline-none col-span-2 sm:col-span-1">
+        <div class="aspect-[4/5] rounded-t-full rounded-b-2xl overflow-hidden bg-white shadow-sm mb-3 border border-espresso/5">
+          <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80" alt="Phụ kiện nến & thiệp" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        </div>
+        <h3 class="font-serif text-xl font-semibold group-hover:text-mocha transition">Nến &amp; Thiệp</h3>
+      </button>
+    </div>
+  </section>
+
+  <!-- Best Sellers & Filterable Menu -->
+  <section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] text-mocha font-semibold mb-2">Thực đơn được yêu thích</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-semibold text-espresso">Sản phẩm bán chạy</h2>
+      </div>
+      <!-- Filters -->
+      <div class="flex flex-wrap gap-2.5 items-center">
+        <select id="flavorFilter" class="bg-white border border-espresso/15 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-espresso">
+          <option value="all">Tất cả hương vị</option>
+          <option value="Vani">Vani</option>
+          <option value="Socola">Socola</option>
+          <option value="Matcha">Matcha</option>
+          <option value="Trái cây">Trái cây</option>
+        </select>
+        <select id="sizeFilter" class="bg-white border border-espresso/15 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-espresso">
+          <option value="all">Tất cả kích thước</option>
+          <option value="12cm">12cm (Bento / 2-3 người)</option>
+          <option value="16cm">16cm (4-6 người)</option>
+          <option value="20cm">20cm (8-12 người)</option>
+        </select>
+        <select id="priceFilter" class="bg-white border border-espresso/15 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-espresso">
+          <option value="all">Mức giá</option>
+          <option value="under350">Dưới 350.000đ</option>
+          <option value="350to550">350.000đ – 550.000đ</option>
+          <option value="over550">Trên 550.000đ</option>
+        </select>
+        <button id="resetFiltersBtn" class="text-xs underline text-mocha hover:text-espresso px-2">Đặt lại</button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    <p id="noResults" class="hidden text-center text-mocha py-12 text-lg">Không tìm thấy mẫu bánh phù hợp với bộ lọc của bạn.</p>
+  </section>
+
+  <!-- Custom Cake Builder -->
+  <section id="custom-cake" class="bg-blush-light/60 border-y border-espresso/10 py-16 md:py-24 my-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs uppercase tracking-[0.25em] text-mocha font-semibold mb-2">Điểm nhấn cá nhân hóa</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-semibold text-espresso mb-3">Tự thiết kế chiếc bánh của bạn</h2>
+        <p class="text-mocha text-sm sm:text-base">Chọn kích thước, hương vị yêu thích và xem trước dòng chữ chúc mừng ngay trên mặt bánh.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Live Preview -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-8 shadow-sm border border-espresso/10 sticky top-28">
+          <div class="text-center mb-6">
+            <span class="text-xs uppercase tracking-widest text-mocha font-semibold">Xem trước mặt bánh</span>
+          </div>
+          <div class="relative w-64 h-64 sm:w-72 sm:h-72 mx-auto rounded-full border-8 border-cream shadow-xl flex items-center justify-center p-6 text-center transition-colors duration-300" id="cakePreviewCircle" style="background: radial-gradient(circle at 30% 30%, #FFFDF9, #F5E6DC);">
+            <div class="w-full h-full rounded-full border border-dashed border-espresso/20 flex flex-col items-center justify-center p-4">
+              <span id="previewTopLabel" class="text-[10px] uppercase tracking-widest text-mocha mb-2">16cm • 1 tầng</span>
+              <p id="previewMessage" class="font-serif italic text-2xl sm:text-3xl text-espresso font-semibold break-words leading-snug cake-preview-text">Happy Birthday!</p>
+              <span id="previewFlavorLabel" class="text-[11px] text-mocha mt-2">Cốt Vani • Kem Tươi</span>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-espresso/10 space-y-2 text-sm">
+            <div class="flex justify-between">
+              <span class="text-mocha">Giá dự kiến:</span>
+              <span id="customPrice" class="font-serif text-3xl font-bold text-espresso">420.000đ</span>
+            </div>
+            <p class="text-xs text-mocha">* Đã bao gồm hộp quà cao cấp, dao cắt, đĩa giấy và 1 cây nến thơm nhỏ.</p>
+          </div>
+          <button id="addCustomCakeBtn" class="mt-5 w-full bg-espresso text-cream py-3.5 rounded-full font-semibold text-sm hover:bg-espresso-light transition shadow-md">
+            Thêm bánh thiết kế vào giỏ
+          </button>
+        </div>
+
+        <!-- Form Controls -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-espresso/10 space-y-6">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold mb-2">1. Kích thước bánh</label>
+              <select id="customSize" class="w-full bg-cream border border-espresso/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-espresso">
+                <option value="12cm" data-price="250000">12cm - Bento (2-3 người) • 250.000đ</option>
+                <option value="16cm" data-price="420000" selected>16cm - Tiêu chuẩn (4-6 người) • 420.000đ</option>
+                <option value="20cm" data-price="620000">20cm - Tiệc lớn (8-12 người) • 620.000đ</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-2">2. Số tầng</label>
+              <select id="customTiers" class="w-full bg-cream border border-espresso/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-espresso">
+                <option value="1 tầng" data-price="0" selected>1 tầng (Mặc định)</option>
+                <option value="2 tầng" data-price="320000">2 tầng (+320.000đ)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold mb-2">3. Cốt bánh</label>
+              <select id="customSponge" class="w-full bg-cream border border-espresso/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-espresso">
+                <option value="Vani" data-price="0">Vani Bơ Pháp</option>
+                <option value="Socola" data-price="25000">Socola Đen Bỉ (+25.000đ)</option>
+                <option value="Matcha" data-price="35000">Matcha Uji (+35.000đ)</option>
+                <option value="Red Velvet" data-price="40000">Red Velvet (+40.000đ)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-2">4. Vị kem &amp; màu sắc</label>
+              <select id="customCream" class="w-full bg-cream border border-espresso/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-espresso">
+                <option value="Kem Tươi Trắng" data-bg="radial-gradient(circle at 30% 30%, #FFFDF9, #F5E6DC)" data-price="0">Kem Tươi Trắng Kem</option>
+                <option value="Hồng Phấn Dâu" data-bg="radial-gradient(circle at 30% 30%, #FCE9EC, #E8B4BC)" data-price="20000">Hồng Phấn Dâu Tây (+20.000đ)</option>
+                <option value="Vàng Bơ Nhạt" data-bg="radial-gradient(circle at 30% 30%, #FFF9EC, #EED9B7)" data-price="20000">Vàng Bơ Nhạt (+20.000đ)</option>
+                <option value="Socola Sữa" data-bg="radial-gradient(circle at 30% 30%, #D9BFA9, #B08968)" data-price="30000">Socola Sữa (+30.000đ)</option>
+                <option value="Matcha Nhạt" data-bg="radial-gradient(circle at 30% 30%, #E9F0E1, #C5D5B4)" data-price="30000">Matcha Xanh Pastel (+30.000đ)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-2">5. Dòng chữ viết trên bánh (Tối đa 35 ký tự)</label>
+            <input id="customMessage" type="text" maxlength="35" value="Happy Birthday!" placeholder="Ví dụ: Chúc mừng sinh nhật Mẹ yêu..." class="w-full bg-cream border border-espresso/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-espresso">
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold mb-2">6. Ngày giao hàng</label>
+              <input id="customDate" type="date" class="w-full bg-cream border border-espresso/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-espresso">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-2">7. Khung giờ nhận bánh</label>
+              <select id="customTime" class="w-full bg-cream border border-espresso/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-espresso">
+                <option>09:00 - 11:00</option>
+                <option>11:00 - 13:00</option>
+                <option>14:00 - 16:00</option>
+                <option>16:00 - 18:00</option>
+                <option>18:00 - 20:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-2">8. Ảnh mẫu tham khảo (Tùy chọn)</label>
+            <input id="customRefFile" type="file" accept="image/*" class="w-full text-sm text-mocha file:mr-4 file:py-2.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-espresso/10 file:text-espresso hover:file:bg-espresso/20 cursor-pointer">
+            <p id="customFileName" class="text-xs text-mocha mt-1.5 hidden"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ordering Process -->
+  <section id="process" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <p class="text-xs uppercase tracking-[0.25em] text-mocha font-semibold mb-2">Tận tâm từ căn bếp</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-semibold text-espresso">Quy trình đặt &amp; giao bánh</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm">
+        <div class="w-12 h-12 rounded-full bg-blush-light text-espresso flex items-center justify-center font-serif text-2xl font-bold mb-4">01</div>
+        <h3 class="font-semibold text-lg mb-2">Chọn mẫu yêu thích</h3>
+        <p class="text-sm text-mocha leading-relaxed">Lựa chọn từ thực đơn bán chạy hoặc tự phối màu, vị bánh theo sở thích.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm">
+        <div class="w-12 h-12 rounded-full bg-butter/60 text-espresso flex items-center justify-center font-serif text-2xl font-bold mb-4">02</div>
+        <h3 class="font-semibold text-lg mb-2">Tùy chỉnh lời chúc</h3>
+        <p class="text-sm text-mocha leading-relaxed">Ghi chữ nghệ thuật trên mặt bánh, chọn thêm nến số, thiệp chúc mừng và khung giờ giao.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm">
+        <div class="w-12 h-12 rounded-full bg-blush-light text-espresso flex items-center justify-center font-serif text-2xl font-bold mb-4">03</div>
+        <h3 class="font-semibold text-lg mb-2">Làm mới trong ngày</h3>
+        <p class="text-sm text-mocha leading-relaxed">Đội ngũ thợ bánh nướng cốt và đánh kem thủ công ngay trước giờ giao để giữ trọn vị tươi.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-sm">
+        <div class="w-12 h-12 rounded-full bg-butter/60 text-espresso flex items-center justify-center font-serif text-2xl font-bold mb-4">04</div>
+        <h3 class="font-semibold text-lg mb-2">Giao lạnh tận nơi</h3>
+        <p class="text-sm text-mocha leading-relaxed">Vận chuyển bằng thùng giữ nhiệt chuyên dụng, đảm bảo form bánh hoàn hảo khi đến tay bạn.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews & Instagram Gallery -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <p class="text-xs uppercase tracking-[0.25em] text-mocha font-semibold mb-2">@dolceandbloom.sg</p>
+      <h2 class="font-serif text-4xl md:text-5xl font-semibold text-espresso">Khách hàng nói gì về chúng tôi</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+      <div class="bg-white p-6 rounded-2xl border border-espresso/10 shadow-sm">
+        <div class="flex text-amber-500 mb-3">★★★★★</div>
+        <p class="text-sm leading-relaxed text-espresso/90 mb-4">"Bánh Strawberry Cloud siêu ngon, kem tươi nhẹ bẫng không hề bị ngấy. Ba mẹ mình lớn tuổi ăn ai cũng khen ít ngọt vừa miệng!"</p>
+        <p class="text-xs font-semibold text-mocha">— Minh Thư, Quận 3</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-espresso/10 shadow-sm">
+        <div class="flex text-amber-500 mb-3">★★★★★</div>
+        <p class="text-sm leading-relaxed text-espresso/90 mb-4">"Mình đặt bánh Bento tự viết chữ trên web, tiệm làm y hệt bản xem trước mà giao đúng giờ lắm. Đóng gói siêu xinh."</p>
+        <p class="text-xs font-semibold text-mocha">— Gia Huy, Bình Thạnh</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-espresso/10 shadow-sm">
+        <div class="flex text-amber-500 mb-3">★★★★★</div>
+        <p class="text-sm leading-relaxed text-espresso/90 mb-4">"Tiramisu chuẩn vị Ý, thơm mùi cà phê và rượu nhẹ. Chắc chắn sẽ còn ủng hộ Dolce &amp; Bloom dài dài."</p>
+        <p class="text-xs font-semibold text-mocha">— Ngọc Anh, Quận 1</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80" alt="Gallery 1" class="aspect-square w-full object-cover rounded-2xl">
+      <img src="https://images.unsplash.com/photo-1557925923-cd4648e211a0?auto=format&fit=crop&w=600&q=80" alt="Gallery 2" class="aspect-square w-full object-cover rounded-2xl">
+      <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=600&q=80" alt="Gallery 3" class="aspect-square w-full object-cover rounded-2xl">
+      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80" alt="Gallery 4" class="aspect-square w-full object-cover rounded-2xl">
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-espresso text-cream mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <h3 class="font-serif text-3xl font-bold mb-2">Dolce &amp; Bloom</h3>
+        <p class="text-cream/75 text-sm leading-relaxed">Tiệm bánh kem thủ công phong cách Pháp - Hàn, ít ngọt, làm tươi mỗi ngày tại TP.HCM.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm uppercase tracking-wider text-butter mb-3">Liên hệ</h4>
+        <p class="text-sm text-cream/80 mb-1.5">📍 128 Pasteur, P. Bến Nghé, Quận 1, TP.HCM</p>
+        <p class="text-sm text-cream/80 mb-1.5">📞 Hotline / Zalo: 0909 123 456</p>
+        <p class="text-sm text-cream/80">🕒 08:30 – 21:00 (Thứ 2 – Chủ nhật)</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm uppercase tracking-wider text-butter mb-3">Chính sách</h4>
+        <ul class="space-y-2 text-sm text-cream/80">
+          <li><a href="#process" class="hover:text-white transition">Hướng dẫn bảo quản bánh</a></li>
+          <li><a href="#process" class="hover:text-white transition">Chính sách giao hàng lạnh</a></li>
+          <li><a href="#custom-cake" class="hover:text-white transition">Đặt bánh tiệc &amp; sự kiện</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-sm uppercase tracking-wider text-butter mb-3">Kết nối</h4>
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-blush hover:text-espresso transition" aria-label="Instagram">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-blush hover:text-espresso transition" aria-label="Facebook">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-blush hover:text-espresso transition" aria-label="Phone">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-cream/10 py-5 text-center text-xs text-cream/60">
+      © 2026 Dolce &amp; Bloom Artisan Patisserie. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-espresso/60 backdrop-blur-sm p-4">
+    <div class="bg-cream rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid md:grid-cols-2 relative">
+      <button id="closeProductModal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 text-espresso flex items-center justify-center hover:bg-white shadow">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="h-64 md:h-auto">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover">
+      </div>
+      <div class="p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <span id="modalBadge" class="inline-block bg-blush-light text-espresso text-[11px] font-semibold px-3 py-1 rounded-full mb-3"></span>
+          <h3 id="modalTitle" class="font-serif text-3xl font-bold text-espresso mb-2"></h3>
+          <p id="modalPrice" class="text-xl font-semibold text-mocha mb-4"></p>
+          <p id="modalDesc" class="text-sm text-espresso/85 leading-relaxed mb-4"></p>
+          <div class="text-xs text-mocha space-y-1 bg-white p-3 rounded-xl border border-espresso/10">
+            <p><strong>Hương vị:</strong> <span id="modalFlavor"></span></p>
+            <p><strong>Kích thước:</strong> <span id="modalSize"></span></p>
+            <p><strong>Bảo quản:</strong> Ngăn mát 2–5°C, ngon nhất trong 48 giờ.</p>
+          </div>
+        </div>
+        <button id="modalAddBtn" class="mt-6 w-full bg-espresso text-cream py-3 rounded-full font-semibold text-sm hover:bg-espresso-light transition">
+          Thêm vào giỏ hàng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cartOverlay" class="hidden fixed inset-0 z-50 bg-espresso/50 backdrop-blur-sm flex justify-end">
+    <div id="cartDrawer" class="bg-cream w-full max-w-md h-full shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-espresso/10 flex items-center justify-between">
+        <h3 class="font-serif text-2xl font-bold">Giỏ hàng của bạn</h3>
+        <button id="cartCloseBtn" class="p-2 rounded-full hover:bg-espresso/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto px-6 py-4 space-y-5">
+        <div id="cartItemsContainer" class="space-y-4"></div>
+
+        <!-- Extras / Accessories -->
+        <div id="extrasSection" class="pt-4 border-t border-espresso/10">
+          <h4 class="font-semibold text-sm mb-3">Thêm phụ kiện xinh xắn</h4>
+          <div class="space-y-2 text-sm">
+            <label class="flex items-center justify-between bg-white p-3 rounded-xl border border-espresso/10 cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" class="extra-checkbox accent-espresso" data-name="Nến số ánh kim" data-price="15000">
+                <span>Nến số ánh kim</span>
+              </span>
+              <span class="font-medium text-mocha">+15.000đ</span>
+            </label>
+            <label class="flex items-center justify-between bg-white p-3 rounded-xl border border-espresso/10 cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" class="extra-checkbox accent-espresso" data-name="Thiệp chúc mừng viết tay" data-price="20000">
+                <span>Thiệp chúc mừng viết tay</span>
+              </span>
+              <span class="font-medium text-mocha">+20.000đ</span>
+            </label>
+            <label class="flex items-center justify-between bg-white p-3 rounded-xl border border-espresso/10 cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" class="extra-checkbox accent-espresso" data-name="Set mũ & pháo giấy tiệc" data-price="35000">
+                <span>Set mũ &amp; pháo giấy tiệc</span>
+              </span>
+              <span class="font-medium text-mocha">+35.000đ</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Delivery & Promo -->
+        <div class="pt-4 border-t border-espresso/10 space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-mocha mb-1">Khung giờ giao hàng</label>
+            <select class="w-full bg-white border border-espresso/15 rounded-xl px-3 py-2 text-sm focus:outline-none">
+              <option>Giao ngay trong 2 giờ</option>
+              <option>09:00 - 11:00</option>
+              <option>14:00 - 16:00</option>
+              <option>18:00 - 20:00</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-mocha mb-1">Mã giảm giá (Thử: DOLCE10)</label>
+            <div class="flex gap-2">
+              <input id="promoInput" type="text" placeholder="Nhập mã..." class="flex-1 bg-white border border-espresso/15 rounded-xl px-3 py-2 text-sm uppercase focus:outline-none">
+              <button id="applyPromoBtn" class="bg-espresso/10 text-espresso px-4 rounded-xl text-sm font-semibold hover:bg-espresso/20 transition">Áp dụng</button>
+            </div>
+            <p id="promoMsg" class="text-xs mt-1 hidden"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-mocha mb-1">Phương thức thanh toán</label>
+            <div class="grid grid-cols-3 gap-2 text-xs font-medium">
+              <label class="bg-white border border-espresso/15 rounded-xl py-2 text-center cursor-pointer has-[:checked]:border-espresso has-[:checked]:bg-blush-light/60">
+                <input type="radio" name="payment" checked class="sr-only">
+                Chuyển khoản QR
+              </label>
+              <label class="bg-white border border-espresso/15 rounded-xl py-2 text-center cursor-pointer has-[:checked]:border-espresso has-[:checked]:bg-blush-light/60">
+                <input type="radio" name="payment" class="sr-only">
+                COD
+              </label>
+              <label class="bg-white border border-espresso/15 rounded-xl py-2 text-center cursor-pointer has-[:checked]:border-espresso has-[:checked]:bg-blush-light/60">
+                <input type="radio" name="payment" class="sr-only">
+                Ví điện tử
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="px-6 py-5 bg-white border-t border-espresso/10 space-y-2">
+        <div class="flex justify-between text-sm text-mocha">
+          <span>Tạm tính</span>
+          <span id="subtotalText">0đ</span>
+        </div>
+        <div id="discountRow" class="hidden flex justify-between text-sm text-green-700">
+          <span>Giảm giá (DOLCE10)</span>
+          <span id="discountText">-0đ</span>
+        </div>
+        <div class="flex justify-between text-base font-bold pt-2 border-t border-espresso/10">
+          <span>Tổng cộng</span>
+          <span id="totalText" class="font-serif text-2xl">0đ</span>
+        </div>
+        <button id="checkoutBtn" class="mt-3 w-full bg-espresso text-cream py-3.5 rounded-full font-semibold text-sm hover:bg-espresso-light transition shadow-md">
+          Đặt bánh ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-espresso text-cream px-5 py-3 rounded-full text-sm font-medium shadow-xl"></div>
+
+  <script>
+    // Mock Product Data
+    const products = [
+      {
+        id: 1,
+        name: "Strawberry Cloud Shortcake",
+        category: "Birthday",
+        flavor: "Trái cây",
+        size: "16cm",
+        price: 450000,
+        badge: "Ít ngọt",
+        desc: "Cốt bánh bông lan Nhật mềm ẩm kết hợp kem tươi động vật nhẹ bẫng và dâu tây Đà Lạt tươi mọng.",
+        img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 2,
+        name: "Belgian Dark Chocolate Truffle",
+        category: "Birthday",
+        flavor: "Socola",
+        size: "20cm",
+        price: 620000,
+        badge: "Bán chạy nhất",
+        desc: "Đậm vị socola đen Bỉ 70% nguyên chất, phủ lớp ganache bóng mịn cùng vụn cacao rang thơm.",
+        img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 3,
+        name: "Uji Matcha Mascarpone",
+        category: "Mousse",
+        flavor: "Matcha",
+        size: "16cm",
+        price: 490000,
+        badge: "Mới ra lò",
+        desc: "Vị đắng thanh tao của trà xanh Uji Nhật Bản hòa quyện cùng lớp kem phô mai Mascarpone béo ngậy.",
+        img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 4,
+        name: "Classic Vanilla Ribbon Bento",
+        category: "Bento",
+        flavor: "Vani",
+        size: "12cm",
+        price: 240000,
+        badge: "Ít ngọt",
+        desc: "Chiếc bánh Bento nhỏ xinh phong cách Hàn Quốc, cốt vani Madagascar thơm lừng, cực hợp tặng sinh nhật 2 người.",
+        img: "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 5,
+        name: "Espresso Tiramisu Royale",
+        category: "Mousse",
+        flavor: "Socola",
+        size: "16cm",
+        price: 480000,
+        badge: "Signature",
+        desc: "Bánh ladyfinger thấm đẫm cà phê Espresso rang mới, xen kẽ lớp kem mascarpone mượt mà chuẩn vị Ý.",
+        img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 6,
+        name: "Summer Peach & Earl Grey",
+        category: "Birthday",
+        flavor: "Trái cây",
+        size: "16cm",
+        price: 460000,
+        badge: "Ít ngọt",
+        desc: "Cốt bánh trà bá tước thơm dịu kết hợp mứt đào tươi giòn và kem tươi vani ít ngọt.",
+        img: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 7,
+        name: "Floral Garden Bento",
+        category: "Bento",
+        flavor: "Vani",
+        size: "12cm",
+        price: 270000,
+        badge: "Mới ra lò",
+        desc: "Trang trí hoa kem thủ công tông hồng phấn - vàng bơ tinh tế, kèm hộp bã mía thân thiện môi trường.",
+        img: "https://images.unsplash.com/photo-1557925923-cd4648e211a0?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 8,
+        name: "Matcha Berry Party Set",
+        category: "Set",
+        flavor: "Matcha",
+        size: "20cm",
+        price: 750000,
+        badge: "Set tiệc",
+        desc: "Combo hoàn hảo cho buổi tiệc 8–12 người gồm 1 bánh kem 20cm và 6 cupcake đồng bộ.",
+        img: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 9,
+        name: "Double Berry Velvet",
+        category: "Birthday",
+        flavor: "Trái cây",
+        size: "20cm",
+        price: 580000,
+        badge: "Ít ngọt",
+        desc: "Sự kết hợp tươi mát giữa mâm xôi đỏ, việt quất và lớp kem phô mai đánh bông mềm mịn.",
+        img: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    let cart = [];
+    let activeCategory = 'all';
+    let discountApplied = false;
+
+    const formatVND = (num) => num.toLocaleString('vi-VN') + 'đ';
+
+    // Show toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    // Render products
+    function renderProducts() {
+      const flavor = document.getElementById('flavorFilter').value;
+      const size = document.getElementById('sizeFilter').value;
+      const price = document.getElementById('priceFilter').value;
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = products.filter(p => {
+        if (activeCategory !== 'all' && p.category !== activeCategory) return false;
+        if (flavor !== 'all' && p.flavor !== flavor) return false;
+        if (size !== 'all' && p.size !== size) return false;
+        if (price === 'under350' && p.price >= 350000) return false;
+        if (price === '350to550' && (p.price < 350000 || p.price > 550000)) return false;
+        if (price === 'over550' && p.price <= 550000) return false;
+        if (query && !p.name.toLowerCase().includes(query) && !p.desc.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('productGrid');
+      const noResults = document.getElementById('noResults');
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+      noResults.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="group bg-white rounded-3xl overflow-hidden border border-espresso/10 shadow-sm hover:shadow-lg transition duration-300 flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden cursor-pointer" onclick="openProductModal(${p.id})">
+            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <span class="absolute top-3.5 left-3.5 bg-cream/95 backdrop-blur-sm text-espresso text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm">${p.badge}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-mocha mb-1.5">
+                <span>${p.flavor}</span>
+                <span>Size ${p.size}</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-espresso mb-1.5 cursor-pointer hover:text-mocha transition" onclick="openProductModal(${p.id})">${p.name}</h3>
+              <p class="text-xs text-mocha line-clamp-2 leading-relaxed mb-4">${p.desc}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-espresso/10">
+              <span class="font-semibold text-lg text-espresso">${formatVND(p.price)}</span>
+              <button onclick="addToCart(${p.id})" class="bg-espresso text-cream text-xs font-semibold px-4 py-2.5 rounded-full hover:bg-espresso-light transition flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm vào giỏ
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function filterByCategory(cat) {
+      activeCategory = cat;
+      renderProducts();
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Product Modal
+    let currentModalProductId = null;
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      currentModalProductId = id;
+      document.getElementById('modalImg').src = p.img;
+      document.getElementById('modalBadge').textContent = p.badge;
+      document.getElementById('modalTitle').textContent = p.name;
+      document.getElementById('modalPrice').textContent = formatVND(p.price);
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalFlavor').textContent = p.flavor;
+      document.getElementById('modalSize').textContent = p.size;
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    document.getElementById('closeProductModal').addEventListener('click', () => {
+      document.getElementById('productModal').classList.add('hidden');
+    });
+    document.getElementById('modalAddBtn').addEventListener('click', () => {
+      if (currentModalProductId) addToCart(currentModalProductId);
+      document.getElementById('productModal').classList.add('hidden');
+    });
+
+    // Cart Logic
+    function addToCart(id) {
+      const p = products.find(item => item.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: p.id, name: p.name, price: p.price, img: p.img, note: `Size ${p.size} • ${p.flavor}`, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`Đã thêm "${p.name}" vào giỏ hàng`);
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      countEl.textContent = totalItems;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-center text-mocha text-sm py-8">Giỏ hàng đang trống. Hãy chọn một chiếc bánh thơm ngon nhé!</p>`;
+      } else {
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="flex gap-3 bg-white p-3 rounded-2xl border border-espresso/10">
+            <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover flex-shrink-0">
+            <div class="flex-1 min-w-0">
+              <h4 class="font-semibold text-sm truncate">${item.name}</h4>
+              <p class="text-[11px] text-mocha truncate mb-1">${item.note}</p>
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm">${formatVND(item.price)}</span>
+                <div class="flex items-center gap-2 bg-cream rounded-full px-2 py-0.5 border border-espresso/10">
+                  <button onclick="changeQty(${idx}, -1)" class="w-5 h-5 flex items-center justify-center text-xs font-bold">−</button>
+                  <span class="text-xs font-semibold">${item.qty}</span>
+                  <button onclick="changeQty(${idx}, 1)" class="w-5 h-5 flex items-center justify-center text-xs font-bold">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Extras sum
+      let extrasSum = 0;
+      document.querySelectorAll('.extra-checkbox:checked').forEach(cb => {
+        extrasSum += Number(cb.dataset.price);
+      });
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0) + extrasSum;
+      const discount = discountApplied ? Math.round(subtotal * 0.1) : 0;
+      const total = subtotal - discount;
+
+      document.getElementById('subtotalText').textContent = formatVND(subtotal);
+      if (discountApplied && subtotal > 0) {
+        document.getElementById('discountRow').classList.remove('hidden');
+        document.getElementById('discountText').textContent = '-' + formatVND(discount);
+      } else {
+        document.getElementById('discountRow').classList.add('hidden');
+      }
+      document.getElementById('totalText').textContent = formatVND(total);
+    }
+
+    // Drawer Toggle
+    const cartOverlay = document.getElementById('cartOverlay');
+    document.getElementById('cartOpenBtn').addEventListener('click', () => cartOverlay.classList.remove('hidden'));
+    document.getElementById('cartCloseBtn').addEventListener('click', () => cartOverlay.classList.add('hidden'));
+    cartOverlay.addEventListener('click', (e) => { if (e.target === cartOverlay) cartOverlay.classList.add('hidden'); });
+
+    function openCartAndScrollExtras() {
+      cartOverlay.classList.remove('hidden');
+      document.getElementById('extrasSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Extras & Promo
+    document.querySelectorAll('.extra-checkbox').forEach(cb => cb.addEventListener('change', updateCartUI));
+    document.getElementById('applyPromoBtn').addEventListener('click', () => {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      const msg = document.getElementById('promoMsg');
+      msg.classList.remove('hidden', 'text-green-700', 'text-red-600');
+      if (code === 'DOLCE10') {
+        discountApplied = true;
+        msg.textContent = 'Đã áp dụng mã giảm 10% thành công!';
+        msg.classList.add('text-green-700');
+      } else {
+        discountApplied = false;
+        msg.textContent = 'Mã giảm giá không hợp lệ. Thử mã DOLCE10 nhé!';
+        msg.classList.add('text-red-600');
+      }
+      updateCartUI();
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        showToast('Vui lòng chọn ít nhất 1 chiếc bánh trước khi đặt nhé!');
+        return;
+      }
+      cart = [];
+      discountApplied = false;
+      document.getElementById('promoInput').value = '';
+      document.querySelectorAll('.extra-checkbox').forEach(cb => cb.checked = false);
+      updateCartUI();
+      cartOverlay.classList.add('hidden');
+      showToast('🎉 Đặt bánh thành công! Dolce & Bloom sẽ gọi xác nhận trong 10 phút.');
+    });
+
+    // Custom Cake Builder
+    function updateCustomCake() {
+      const sizeSel = document.getElementById('customSize');
+      const tierSel = document.getElementById('customTiers');
+      const spongeSel = document.getElementById('customSponge');
+      const creamSel = document.getElementById('customCream');
+      const msgInput = document.getElementById('customMessage').value.trim();
+
+      const price =
+        Number(sizeSel.selectedOptions[0].dataset.price) +
+        Number(tierSel.selectedOptions[0].dataset.price) +
+        Number(spongeSel.selectedOptions[0].dataset.price) +
+        Number(creamSel.selectedOptions[0].dataset.price);
+
+      document.getElementById('customPrice').textContent = formatVND(price);
+      document.getElementById('previewTopLabel').textContent = `${sizeSel.value} • ${tierSel.value}`;
+      document.getElementById('previewFlavorLabel').textContent = `Cốt ${spongeSel.value} • ${creamSel.value}`;
+      document.getElementById('previewMessage').textContent = msgInput || 'Lời chúc của bạn...';
+      document.getElementById('cakePreviewCircle').style.background = creamSel.selectedOptions[0].dataset.bg;
+    }
+
+    ['customSize', 'customTiers', 'customSponge', 'customCream', 'customMessage'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCustomCake);
+      document.getElementById(id).addEventListener('change', updateCustomCake);
+    });
+
+    document.getElementById('customRefFile').addEventListener('change', (e) => {
+      const fileMsg = document.getElementById('customFileName');
+      if (e.target.files[0]) {
+        fileMsg.textContent = `Đã đính kèm ảnh mẫu: ${e.target.files[0].name}`;
+        fileMsg.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('addCustomCakeBtn').addEventListener('click', () => {
+      const sizeSel = document.getElementById('customSize');
+      const tierSel = document.getElementById('customTiers');
+      const spongeSel = document.getElementById('customSponge');
+      const creamSel = document.getElementById('customCream');
+      const msgText = document.getElementById('customMessage').value.trim() || 'Không ghi chữ';
+      const price =
+        Number(sizeSel.selectedOptions[0].dataset.price) +
+        Number(tierSel.selectedOptions[0].dataset.price) +
+        Number(spongeSel.selectedOptions[0].dataset.price) +
+        Number(creamSel.selectedOptions[0].dataset.price);
+
+      cart.push({
+        id: Date.now(),
+        name: `Bánh thiết kế riêng (${sizeSel.value})`,
+        price,
+        img: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=400&q=80',
+        note: `${tierSel.value} • ${spongeSel.value} • "${msgText}"`,
+        qty: 1
+      });
+      updateCartUI();
+      showToast('Đã thêm bánh thiết kế riêng vào giỏ hàng!');
+      cartOverlay.classList.remove('hidden');
+    });
+
+    // Filters & Search
+    ['flavorFilter', 'sizeFilter', 'priceFilter'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderProducts);
+    });
+    document.getElementById('searchInput').addEventListener('input', renderProducts);
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      activeCategory = 'all';
+      document.getElementById('flavorFilter').value = 'all';
+      document.getElementById('sizeFilter').value = 'all';
+      document.getElementById('priceFilter').value = 'all';
+      document.getElementById('searchInput').value = '';
+      renderProducts();
+    });
+
+    // Search & Mobile Menu Toggles
+    document.getElementById('searchToggleBtn').addEventListener('click', () => {
+      document.getElementById('searchBar').classList.toggle('hidden');
+    });
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+    }
+
+    // Initialize default date to tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('customDate').value = tomorrow.toISOString().split('T')[0];
+
+    // Initial render
+    renderProducts();
+    updateCustomCake();
+    updateCartUI();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
